@@ -1,0 +1,52 @@
+body {
+  background-image: url('/img/body.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding: 0;
+  margin: 0;
+  font-family:  "Montserrat", sans-serif;
+  color: white;
+}
+
+.role-wrapper {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px; 
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 30px;
+  color: #fff; /* heading putih */
+  text-align: center;
+}
+
+p, div {
+  font-size: 20px;
+  text-align: center;
+  color: #fff; /* teks putih */
+}
+
+a {
+  color: #fff;              /* link jadi putih */
+  text-decoration: none;    /* hilang underline */
+}
+
+a:hover {
+  text-decoration: underline; /* efek hover biar tetap jelas */
+}
+
+.match-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.match {
+  color: green;
+}
+.not-match {
+  color: red;
+}
+

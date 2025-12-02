@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up Page</title>
+
+    <link rel="stylesheet" type="text/css" th:href="@{/css/form.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/signup.css}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:300,400,600,700&display=swap" rel="stylesheet">
+
+    <style>
+      body {
+        font-family: "Montserrat", sans-serif;
+      }
+      .switch-link {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .container {
+        display: none;
+      }
+      .container.active {
+        display: block;
+      }
+    </style>
+</head>
+<body>
+
+<h2>Register an Account</h2>
+
+<div class="switch-link">
+  <p id="switchText">
+  <a href="#" onclick="switchForm()">Switch to Teacher</a>
+  </p>
+</div>
+
+<div class="role-wrapper">
+
+    <div class="container active" id="studentForm">
+        <div class="heading">Student</div>
+
+        <form class="form" th:action="@{/signup/student}" method="POST">
+            <input class="input" type="text" name="name" placeholder="Full Name" required>
+            <input class="input" type="email" name="email" placeholder="Email" required>
+            <input class="input" type="text" name="username" placeholder="Username" required>
+
+            <input class="input" type="password" id="studentPassword" name="password" placeholder="Password" required>
+            <input class="input" type="password" id="studentConfirm" name="confirmPassword" placeholder="Confirm Password" required>
+            <span id="studentMatchText" class="match-text"></span>
+
+            <input class="input" type="number" name="level" placeholder="Level" required>
+
+            <button class="login-button" type="submit">Register as Student</button>
+        </form>
+    </div>
+
+    <div class="container" id="teacherForm">
+        <div class="heading">Teacher</div>
+
+        <form class="form" th:action="@{/signup/teacher}" method="POST">
+            <input class="input" type="text" name="name" placeholder="Full Name" required>
+            <input class="input" type="email" name="email" placeholder="Email" required>
+            <input class="input" type="text" name="username" placeholder="Username" required>
+
+            <input class="input" type="password" id="teacherPassword" name="password" placeholder="Password" required>
+            <input class="input" type="password" id="teacherConfirm" name="confirmPassword" placeholder="Confirm Password" required>
+            <span id="teacherMatchText" class="match-text"></span>
+
+            <input class="input" type="text" name="expertise" placeholder="Expertise" required>
+
+            <button class="login-button" type="submit">Register as Teacher</button>
+        </form>
+    </div>
+
+</div>
+
+<div class="login-link">
+  <p>Already have an account? <a th:href="@{/login}">Login</a></p>
+</div>
+
+<script>
+  function checkMatch(passwordId, confirmId, textId) {
+    const password = document.getElementById(passwordId).value;
+    const confirm = document.getElementById(confirmId).value;
+    const textSpan = document.getElementById(textId);
+
+    if (confirm.length === 0) {
+      textSpan.textContent = "";
+      return;
+    }
+
+    if (password === confirm) {
+      textSpan.textContent = "Password Matching";
+      textSpan.className = "match-text match";
+    } else {
+      textSpan.textContent = "Passwords don't Match";
+      textSpan.className = "match-text not-match";
+    }
+  }
+
+  document.getElementById("studentPassword").addEventListener("keyup", () => checkMatch("studentPassword","studentConfirm","studentMatchText"));
+  document.getElementById("studentConfirm").addEventListener("keyup", () => checkMatch("studentPassword","studentConfirm","studentMatchText"));
+
+  document.getElementById("teacherPassword").addEventListener("keyup", () => checkMatch("teacherPassword","teacherConfirm","teacherMatchText"));
+  document.getElementById("teacherConfirm").addEventListener("keyup", () => checkMatch("teacherPassword","teacherConfirm","teacherMatchText"));
+
+  function switchForm() {
+    const studentForm = document.getElementById("studentForm");
+    const teacherForm = document.getElementById("teacherForm");
+    const switchText = document.getElementById("switchText");
+
+    if (studentForm.classList.contains("active")) {
+      studentForm.classList.remove("active");
+      teacherForm.classList.add("active");
+      switchText.innerHTML = '<a href="#" onclick="switchForm()">Switch to Student</a>';
+    } else {
+      teacherForm.classList.remove("active");
+      studentForm.classList.add("active");
+      switchText.innerHTML = '  <a href="#" onclick="switchForm()">Switch to Teacher</a>';
+    }
+  }
+</script>
+
+</body>
+</html>

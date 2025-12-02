@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap" rel="stylesheet">
+  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css'>
+  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css'>
+  <link rel="stylesheet" type="text/css" th:href="@{/css/admin.css}" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:300,400,600,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg" style="background-color: transparent;">
+  <div class="navbar-container">
+    <a class="navbar-brand font-weight-bold" href="#">ADMIN PAGE</a>
+
+    <div class="nav-links">
+      <a class="nav-link" th:href="@{/admin}">USERS</a>
+      <a class="nav-link" th:href="@{/course}">COURSES</a>
+      <a class="nav-link" href="#">PAYMENT</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="search">
+        <input type="text" class="search__input" placeholder="Search">
+        <button class="search__button">
+          <svg class="search__icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M21.53 20.47l-3.66-3.66..."></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-toggle="dropdown">
+          <i class="fas fa-user-shield"></i>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right">
+          <a class="dropdown-item" th:href="@{/logout}">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section>
+  <div class="rt-container">
+    <div class="col-rt-12">
+      <div class="Scriptcontent">
+
+        <div class="admin-profile py-4">
+          <div class="container">
+            <div class="row">
+
+<div class="col-lg-12">
+  <div class="card shadow-sm">
+    <div class="card-header bg-transparent border-0">
+      <h3 class="mb-0"><i class="fas fa-money-check-alt pr-1"></i> Payment Log</h3>
+    </div>
+    <div class="card-body pt-0">
+      <table class="table table-bordered">
+        <thead class="thead-light">
+          <tr>
+            <th>Payment ID</th>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>Payment Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${paymentList}">
+            <td th:text="${p.id}">1</td>
+            <td th:text="${p.objStudent.name}"></td>
+            <td th:text="${p.objCourse.namecourse}"></td>
+            <td th:text="${p.paymentMethod}"></td>
+            <td th:text="${p.amount}"></td>
+            <td th:text="${#dates.format(p.paymentDate, 'dd MMM yyyy HH:mm')}"></td>
+            <td>
+              <form th:action="@{/admin/payment/delete/{id}(id=${p.id})}" method="post"
+                    onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                <button type="submit" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash-alt"></i> Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+          <tr th:if="${paymentList == null or #lists.isEmpty(paymentList)}">
+            <td colspan="7" class="text-center">No payments recorded</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

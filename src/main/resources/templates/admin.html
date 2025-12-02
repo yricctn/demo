@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap" rel="stylesheet">
+  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css'>
+  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css'>
+  <link rel="stylesheet" type="text/css" th:href="@{/css/admin.css}" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:300,400,600,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg" style="background-color: transparent;">
+  <div class="navbar-container">
+    <a class="navbar-brand font-weight-bold" href="#">ADMIN PAGE</a>
+
+    <div class="nav-links">
+      <a class="nav-link" href="#">USERS</a>
+      <a class="nav-link" th:href="@{/course}">COURSES</a>
+      <a class="nav-link" th:href="@{/paymentlog}">PAYMENT</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="search">
+        <input type="text" class="search__input" placeholder="Search">
+        <button class="search__button">
+          <svg class="search__icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M21.53 20.47l-3.66-3.66..."></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-toggle="dropdown">
+          <i class="fas fa-user-shield"></i>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right">
+          <a class="dropdown-item" th:href="@{/logout}">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section>
+  <div class="rt-container">
+    <div class="col-rt-12">
+      <div class="Scriptcontent">
+
+        <div class="admin-profile py-4">
+          <div class="container">
+            <div class="row">
+
+          <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-transparent border-0 text-center">
+                <h5><i class="fas fa-user-graduate pr-1"></i>Student Table</h5>
+              </div>
+              <div class="card-body pt-0">
+                <table class="table table-sm table-bordered">
+                  <thead>
+                    <tr>
+                      <th>ID</th><th>Name</th><th>Email</th><th>Username</th><th>Level</th><th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr th:each="s : ${students}">
+                      <td th:text="${s.id}"></td>
+                      <td th:text="${s.name}"></td>
+                      <td th:text="${s.email}"></td>
+                      <td th:text="${s.username}"></td>
+                      <td th:text="${s.level}"></td>
+                      <td>
+                        <form th:action="@{/admin/delete}" method="post">
+                          <input type="hidden" name="id" th:value="${s.id}" />
+                          <input type="hidden" name="role" value="student" />
+                          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card shadow-sm">
+              <div class="card-header bg-transparent border-0 text-center">
+                <h5><i class="fas fa-chalkboard-teacher pr-1"></i>Teacher Table</h5>
+              </div>
+              <div class="card-body pt-0">
+                <table class="table table-sm table-bordered">
+                  <thead>
+                    <tr>
+                      <th>ID</th><th>Name</th><th>Email</th><th>Username</th><th>Expertise</th><th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr th:each="t : ${teachers}">
+                      <td th:text="${t.id}"></td>
+                      <td th:text="${t.name}"></td>
+                      <td th:text="${t.email}"></td>
+                      <td th:text="${t.username}"></td>
+                      <td th:text="${t.expertise}"></td>
+                      <td>
+                        <form th:action="@{/admin/delete}" method="post">
+                          <input type="hidden" name="id" th:value="${t.id}" />
+                          <input type="hidden" name="role" value="teacher" />
+                          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card shadow-sm h-100">
+              <div class="card-header bg-transparent border-0 text-center">
+                <h5><i class="fas fa-edit pr-1"></i>Edit Student Level</h5>
+              </div>
+              <div class="card-body pt-0">
+                <form th:action="@{/admin/edit-level}" method="post">
+                  <div class="form-group">
+                    <label for="studentId">Select Student</label>
+                    <select class="form-control" name="studentId" id="studentId" required>
+                      <option th:each="s : ${students}" th:value="${s.id}" th:text="${s.name}"></option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="newLevel">New Level</label>
+                    <input type="number" class="form-control" name="newLevel" id="newLevel" required>
+                  </div>
+                  <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-primary">Update Level</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

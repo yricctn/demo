@@ -1,0 +1,164 @@
+body {
+  background-image: url('/img/body.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+}
+
+.navbar {
+  width: 100%;
+  background-color: transparent;
+  padding-block: 10px;
+  border-bottom: none;
+}
+
+.navbar-container {
+  margin: auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-right: 280px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-link {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background-color: #f4f2f2;
+  border-radius: 30px;
+  padding: 0 10px;
+  margin-left: 18px;
+}
+
+.search__input {
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: transparent;
+  border: none;
+  color: #646464;
+  padding: 0.5rem 0.8rem;
+  width: 12em;
+}
+
+.search__input:focus {
+  outline: none;
+}
+
+.search__button {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-left: 5px;
+}
+
+.search__button:hover {
+  cursor: pointer;
+}
+
+.search__icon {
+  height: 1.2em;
+  width: 1.2em;
+  fill: #b4b4b4;
+}
+
+.admin-profile .card {
+  border-radius: 20px;
+  background: linear-gradient(0deg, #ffffff 0%, #f4f7fb 100%);
+  border: 5px solid #fff;
+  box-shadow: rgba(133, 189, 215, 0.88) 0px 20px 20px -10px;
+}
+
+.admin-profile .card h3 {
+  font-size: 22px;
+  font-weight: 900;
+  color: rgb(16, 137, 211);
+}
+
+.admin-profile .table th,
+.admin-profile .table td {
+  font-size: 14px;
+  padding: 8px 12px;
+  color: #000;
+  border: none;
+}
+
+.admin-profile .table th {
+  font-weight: 700;
+  color: rgb(16, 137, 211);
+}
+
+.btn-primary {
+  background-color: rgb(16, 137, 211);
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0d6efd;
+}
+
+.btn-danger {
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+.btn-success {
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+.table-sm th, .table-sm td {
+  font-size: 13px;
+  padding: 6px 8px;
+}
+
+.card h5 {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgb(16, 137, 211);
+}
+
+.card-body {
+  padding: 12px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: #1e1e21;
+}

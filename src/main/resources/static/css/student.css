@@ -1,0 +1,198 @@
+body {
+  background-image: url('/img/body.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding: 0;
+  margin: 0;
+  font-family:  "Montserrat", sans-serif;
+  color: white;
+}
+
+.navbar {
+  width: 100%;
+  background-color: transparent;
+  padding-block: 10px;
+  border-bottom: none;
+}
+
+.navbar-container {
+  margin: auto;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-right: 400px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-link {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  text-decoration: none;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background-color: #f4f2f2;
+  border-radius: 30px;
+  padding: 0 10px;
+  margin-left: 18px;
+}
+
+.search__input {
+  font-size: 1rem;
+  background-color: transparent;
+  border: none;
+  color: #646464;
+  padding: 0.5rem 0.8rem;
+  width: 12em;
+}
+
+.search__input:focus {
+  outline: none;
+}
+
+.search__button {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-left: 5px;
+}
+
+.search__button:hover {
+  cursor: pointer;
+}
+
+.search__icon {
+  height: 1.2em;
+  width: 1.2em;
+  fill: #b4b4b4;
+}
+
+.student-profile .card {
+  border-radius: 20px;
+  background: #F8F9FD;
+  background: linear-gradient(0deg, #ffffff 0%, #f4f7fb 100%);
+  border: 5px solid #fff;
+  box-shadow: rgba(133, 189, 215, 0.88) 0px 20px 20px -10px;
+}
+
+.student-profile .card .card-header .profile_img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  margin: 10px auto;
+  border-radius: 50%;
+  box-shadow: #cff0ff 0px 10px 10px -5px;
+}
+
+.student-profile .card h3 {
+  font-size: 22px;
+  font-weight: 900;
+  color: rgb(16, 137, 211);
+  text-align: center;
+}
+
+.student-profile .card p {
+  font-size: 16px;
+  color: #333;
+  text-align: left;
+}
+
+.student-profile .table th,
+.student-profile .table td {
+  font-size: 14px;
+  padding: 8px 12px;
+  color: #000;
+  border: none;
+}
+
+.student-profile .table th {
+  font-weight: 700;
+  color: rgb(16, 137, 211);
+}
+
+.btn-primary {
+  background-color: rgb(16, 137, 211);
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0d6efd;
+}
+
+.student-info {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.student-info td {
+  padding: 6px 8px;
+  font-size: 16px;
+  color: #333;
+  vertical-align: top;
+}
+
+.student-info .label {
+  font-weight: bold;
+  width: 120px;
+  color: rgb(16, 137, 211);
+}
+
+.student-info .colon {
+  width: 10px;
+  text-align: center;
+}
+
+form.card label {
+  display: block;      
+  margin-bottom: 6px;   
+  font-weight: 600;
+  color: #000000;      
+}
+
+form.card .form-group i {
+  font-size: 0.85rem;   
+  color: #000000;       
+  font-style: italic;   
+}
+
+.match-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.match {
+    color: green;
+}
+.not-match {
+    color: red;
+}

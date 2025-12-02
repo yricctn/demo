@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Payment</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+  <link rel="stylesheet" type="text/css" th:href="@{/css/student.css}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="navbar-container">
+    <a class="navbar-brand" href="#">STUDENT PAGE</a>
+
+    <div class="nav-links">
+      <a class="nav-link" href="#">HOME</a>
+      <a class="nav-link" href="#">ABOUT</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="search">
+        <input type="text" class="search__input" placeholder="Search">
+        <button class="search__button">
+          <svg class="search__icon" viewBox="0 0 24 24">
+            <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-toggle="dropdown">
+          <i class="fas fa-user-circle fa-lg"></i>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right">
+          <a class="dropdown-item" th:href="@{/student/edit}">Edit Data</a>
+          <a class="dropdown-item" th:href="@{/logout}">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="student-profile py-4">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <form class="card p-4" th:action="@{/student/payment}" method="post">
+          <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+          <div class="card-header bg-transparent border-0 text-center">
+            <h3 class="mb-0"><i class="far fa-credit-card pr-1"></i>Enroll & Payment</h3>
+          </div>
+
+          <div class="form-group mt-3">
+            <label for="courseId">Select Course</label>
+            <select class="form-control" name="courseId" id="courseId" required onchange="updatePrice()">
+              <option value="">-- Choose Course --</option>
+              <option th:each="c : ${courses}" 
+                      th:value="${c.idcourse}" 
+                      th:data-price="${c.price}" 
+                      th:text="${c.namecourse + ' (' + c.type + ')'}">
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="coursePrice">Course Price</label>
+            <input type="text" class="form-control" id="coursePrice" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount to Pay</label>
+            <input type="number" class="form-control" name="amount" id="amount" required>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Payment Method</label>
+            <select class="form-control" id="paymentMethod" name="paymentMethod" required>
+              <option value="">-- Choose Method --</option>
+              <option value="creditcard">Credit Card</option>
+              <option value="digitalwallet">Digital Wallet</option>
+            </select>
+          </div>
+
+          <div id="creditcardFields" style="display:none;">
+            <div class="form-group">
+              <label for="cardNumber">Card Number</label>
+              <input type="text" class="form-control" name="cardNumber" id="cardNumber">
+            </div>
+            <div class="form-group">
+              <label for="cardHolderName">Card Holder Name</label>
+              <input type="text" class="form-control" name="cardHolderName" id="cardHolderName">
+            </div>
+          </div>
+
+          <div id="walletFields" style="display:none;">
+            <div class="form-group">
+              <label for="walletId">Wallet ID</label>
+              <input type="text" class="form-control" name="walletId" id="walletId">
+            </div>
+            <div class="form-group">
+              <label for="walletProvider">Wallet Provider</label>
+              <input type="text" class="form-control" name="walletProvider" id="walletProvider">
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary">Submit Payment</button>
+            <a th:href="@{/student}" class="btn btn-secondary ml-2">Back</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById("paymentMethod").addEventListener("change", function() {
+    var method = this.value;
+    document.getElementById("creditcardFields").style.display = (method === "creditcard") ? "block" : "none";
+    document.getElementById("walletFields").style.display = (method === "digitalwallet") ? "block" : "none";
+  });
+</script>
+<script>
+  document.getElementById("paymentMethod").addEventListener("change", function() {
+    var method = this.value;
+    document.getElementById("creditcardFields").style.display = (method === "creditcard") ? "block" : "none";
+    document.getElementById("walletFields").style.display = (method === "digitalwallet") ? "block" : "none";
+  });
+
+  function updatePrice() {
+    var select = document.getElementById("courseId");
+    var selectedOption = select.options[select.selectedIndex];
+    var price = selectedOption.getAttribute("data-price");
+    document.getElementById("coursePrice").value = price ? price : "";
+  }
+</script>
+<script>
+  setTimeout(function() {
+    const alertBox = document.querySelector(".alert-danger");
+    if (alertBox) {
+      alertBox.style.display = "none";
+    }
+  }, 5000); 
+</script>
+
+
+</body>
+</html>

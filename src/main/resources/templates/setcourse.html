@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teacher Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+  <link rel="stylesheet" type="text/css" th:href="@{/css/teacher.css}" />
+  <link rel="stylesheet" type="text/css" th:href="@{/css/admin.css}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="teacher-body">
+
+<nav class="navbar navbar-expand-lg teacher-navbar" style="background-color: transparent;">
+  <div class="navbar-container">
+    <a class="navbar-brand font-weight-bold navbar-brand-teacher" href="#">TEACHER PAGE</a>
+
+    <div class="nav-links">
+      <a class="nav-link nav-link-home" href="#">HOME</a>
+      <a class="nav-link nav-link-lesson" href="#">ABOUT</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-item dropdown nav-dropdown-teacher">
+        <a class="nav-link dropdown-toggle nav-profile-toggle" href="#" id="profileDropdown" role="button" data-toggle="dropdown">
+          <i class="fas fa-user-circle"></i>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right nav-profile-menu">
+          <a class="dropdown-item nav-profile-edit" th:href="@{/teacher/edit}">Edit Data</a>
+          <a class="dropdown-item nav-profile-logout" th:href="@{/logout}">Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5 setcourse-container">
+  <div class="card shadow-sm mx-auto form-card setcourse-card" style="max-width: 600px;">
+    <div class="card-header text-center setcourse-card-header">
+      <h3 class="setcourse-title">Assign Course to Teacher</h3>
+    </div>
+    <div class="card-body setcourse-card-body">
+      <form class="setcourse-form" th:action="@{/course/teacher/assign-course}" method="post">
+       
+        <div class="form-group setcourse-group">
+          <label class="setcourse-label" for="courseId">Select Course</label>
+          <select class="form-control setcourse-select" name="courseId" id="courseId" required>
+            <option th:each="c : ${courses}" 
+                    th:value="${c.idcourse}" 
+                    th:text="${c.namecourse + ' (' + c.type + ')'}">
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group setcourse-group">
+          <label class="setcourse-label">Course Type</label>
+          <p class="form-control-plaintext" id="courseTypeInfo">Please select a course</p>
+        </div>
+
+        <div class="text-center mt-4 setcourse-actions">
+          <button type="submit" class="btn btn-primary setcourse-submit">Assign Course</button>
+          <a th:href="@{/teacher}" class="btn btn-secondary ml-2 setcourse-back">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const courseSelect = document.getElementById("courseId");
+    const typeInfo = document.getElementById("courseTypeInfo");
+
+    courseSelect.addEventListener("change", function() {
+      const selectedOption = this.options[this.selectedIndex].text;
+      typeInfo.textContent = selectedOption;
+    });
+  });
+</script>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
